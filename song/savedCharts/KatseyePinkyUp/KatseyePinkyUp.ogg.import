@@ -3,12 +3,12 @@
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
 uid="uid://xvpa60h2sw3r"
-path="res://.godot/imported/KatseyePinkyUp.ogg-f3ff4bd57ca20acc90b0a3c141d338e7.oggvorbisstr"
+path="res://.godot/imported/KatseyePinkyUp.ogg-58ff28b397ead34d7911247c5fed361f.oggvorbisstr"
 
 [deps]
 
-source_file="res://song/savedCharts/KatseyePinkyUp.ogg"
-dest_files=["res://.godot/imported/KatseyePinkyUp.ogg-f3ff4bd57ca20acc90b0a3c141d338e7.oggvorbisstr"]
+source_file="res://song/savedCharts/KatseyePinkyUp/KatseyePinkyUp.ogg"
+dest_files=["res://.godot/imported/KatseyePinkyUp.ogg-58ff28b397ead34d7911247c5fed361f.oggvorbisstr"]
 
 [params]
 
