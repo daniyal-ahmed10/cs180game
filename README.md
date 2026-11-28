@@ -52,10 +52,13 @@ KeyboardInput / MotionInput  --input_received(lane, time)-->  InputRouter  -->  
 ### Still to do
 
 - [x] `InputRouter`: holds one `InputSource`, corrects for calibration/latency, and re-emits `input_routed` for `HitJudge`
-- [ ] `HitJudge`: compares input times with note times from the chart
+- [x] `HitJudge`: compares input times with note times from the chart
 - [ ] Port `Chart` / `Note` from Python to GDScript
 - [ ] `MotionInput`: the Python hand tracker can't run inside Godot, so it will run as a separate process and send results to Godot (e.g. over a local UDP socket). A GDScript `MotionInput extends InputSource` receives them and emits `input_received`, so the rest of the game works the same for both play styles
 - [ ] Replace the test scene as the main scene once a real menu/level exists
+- [ ] Team to agree on final timing windows (`TIMING_WINDOWS` in `gameplay/hit_judge.gd`) and whether the third tier is called "good" or "okay"
+- [ ] GDScript chart loader: convert note positions from beats to seconds with `(offset_ms + beat * 60000 / bpm) / 1000`, and pick `lane` or `gesture` as each `Note`'s `input_id` based on the level's input type
+- [ ] `GestureInput` should lowercase sign names before emitting them (`HitJudge` already tolerates either case)
 
 The Python `KeyboardInput` (`inputs/keyboardInputClass.py`) is replaced by `keyboard_input.gd` and is only kept for reference.
 
