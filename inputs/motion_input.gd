@@ -4,6 +4,10 @@
 # Extension of input_source
 # This file is needed to connect allow godot to accept Hand_gesture Inputs through input_source
 
+class_name MotionInput
+extends InputSource
+
+const MAX_LOG_SIZE: int = 100
 const DEFAULT_PORT: int = 4242
 const DEFAULT_BIND_ADDRESS: String = "127.0.0.1"
 
@@ -37,21 +41,21 @@ var _is_active: bool = false
 var _conductor: Conductor = null
 
 func _process(_delta: float) -> void:
-    if not _is_active or _conductor == null:
-        return
+	if not _is_active or _conductor == null:
+		return
 
-    while _udp.get_available_packet_count() > 0:
-        var raw: String = _udp.get_packet().get_string_from_utf8().strip_edges()
-        if raw.is_empty():
-            continue
-        if filter_unknown_gestures and not KNOWN_GESTURES.has(raw.to_lower()):
-            if debug_mode:
-                print("Not Known Hand Gesture: '%s'" % raw)
-            continue
+	while _udp.get_available_packet_count() > 0:
+		var raw: String = _udp.get_packet().get_string_from_utf8().strip_edges()
+		if raw.is_empty():
+			continue
+		if filter_unknown_gestures and not KNOWN_GESTURES.has(raw.to_lower()):
+			if debug_mode:
+				print("Not Known Hand Gesture: '%s'" % raw)
+			continue
 
-        var time: float = _conductor.song_time()
-        _add_to_log(raw, time)
-        input_received.emit(raw, time)
+		var time: float = _conductor.song_time()
+		_add_to_log(raw, time)
+		input_received.emit(raw, time)
 
 
 func start() -> void:
@@ -80,9 +84,20 @@ func stop() -> void:
 	if _udp.is_bound():
 		_udp.close()
 
+func _exit_tree() -> void:
+	if _udp.is_bound():
+		_udp.close()
+
 func set_conductor(conductor: Conductor) -> void:
 	_conductor = conductor
 
-func is_active() -> true:
+func is_active() -> bool:
 	return _is_active
 
+
+func _add_to_log(gesture: String, time: float) -> void:
+	input_log.append({ "gesture": gesture, "time": time })
+	if input_log.size() > MAX_LOG_SIZE:
+		input_log.pop_front()
+	if debug_mode:
+		print("Gesture Currently: '%s' at %.3f s" % [gesture, time])

@@ -49,3 +49,16 @@ func _ready() -> void:
 	_conductor.start_song()
 	print("Listening for UDP gestures on port 4242...")
 	print("Expected notes: 'fist' at 3.0s, 'peace' at 6.0s, 'pointing' at 9.0s, 'korean_heart' at 12.0s")
+
+func _make_note(time: float, gesture: String) -> Note:
+	var n := Note.new()
+	n.time = time
+	n.input_id = gesture
+	return n
+
+func _on_input_routed(input_id: Variant, song_time: float) -> void:
+	print("Routed '%s' at %.3f s" % [input_id, song_time])
+
+func _on_note_judged(result: Dictionary) -> void:
+	var label: String = HitJudge.Judgment.keys()[result["judgment"]]
+	print("Result: %s -> %s (offset: %+.3f s)" % [result["note"].input_id, label, result["offset"]])

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://7vruv4ne4cw2"]
+
+[ext_resource type="Script" path="res://tests/test_motion_input.gd" id="1_cj1mq"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_cj1mq")
