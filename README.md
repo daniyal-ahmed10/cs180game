@@ -20,8 +20,27 @@ The `cs180game/` folder is the Godot project (it contains `project.godot`).
 
 1. Install **Godot 4.3 or newer** (standard version, not .NET) from [godotengine.org](https://godotengine.org/download).
 2. Open Godot, click **Import**, select `cs180game/project.godot`, then **Import & Edit**.
-3. Press **F5**. The main scene is currently the keyboard input test: press D, F, J, K and the Output panel prints the lane and song time. Press Escape to stop input.
-4. To play a full level, open `tests/test_win_lose.tscn` and press **F6** (run current scene). After a 3-second countdown, *Pinky Up* plays with falling notes, the score/health HUD and a win/lose screen at the end. Each judgment and the final stats are also printed in the Output panel.
+3. Press **F5** to run the game. The start screen lists the levels by difficulty; click one to play it. After a 3-second countdown the song plays with falling notes, the score/health HUD and a win/lose screen at the end. **Escape** (or **Back to menu** on the end screen) returns to the start screen.
+4. Each piece also has its own test scene in `tests/`: open it and press **F6** (run current scene).
+
+### Adding a level
+
+Levels are listed in `song/levels.json`. Adding one needs no code changes:
+
+1. Put the song's audio and chart JSON in their own folder under `song/savedCharts/`.
+2. Add an entry to the array in `song/levels.json`:
+   ```json
+   {
+     "name": "My Song",
+     "difficulty": "hard",
+     "input": "keyboard",
+     "chart": "res://song/savedCharts/MySong/MySong.json"
+   }
+   ```
+   `difficulty` is `"easy"`, `"medium"` or `"hard"` and also sets the timing windows. `input` is `"keyboard"` or `"gesture"` (Easy levels are meant for hand tracking).
+3. Press F5. The level appears under its difficulty. If an entry has a mistake, the Output panel says which entry and why, and that level is left off the menu.
+
+Gesture levels are shown but disabled ("Hand tracking coming soon") until `GESTURE_INPUT_READY` in `song/level_catalog.gd` is set to `true`.
 
 The `.godot/` cache folder is created automatically and is git-ignored. Don't commit it.
 
@@ -32,10 +51,13 @@ The `.godot/` cache folder is created automatically and is git-ignored. Don't co
 | `project.godot` | Godot project settings, including the Input Map (`lane_0`–`lane_3` = D, F, J, K) |
 | `inputs/input_source.gd` | `InputSource`: base class for all input. Has `start()`, `stop()` and the `input_received(key, time)` signal |
 | `inputs/keyboard_input.gd` | `KeyboardInput`: keyboard lanes for Medium/Hard levels. Emits `input_received(lane, song_time)` once per press (held keys don't repeat) and keeps a log of the last 100 inputs (`debug_mode` prints each one) |
+| `inputs/motion_input.gd` | `MotionInput`: hand-tracking input. Receives gesture names from the Python hand tracker over UDP (port 4242) and emits `input_received(gesture, song_time)` |
 | `inputs/input_router.gd` | `InputRouter`: owns the active `InputSource` for the level and re-emits its hits as `input_routed(input_id, song_time)`, corrected for `calibration_offset` and per-source `source_latency`. Inputs are discarded until `set_conductor()` is called |
 | `song/conductor.gd` | `Conductor`: the game's **only** clock. `song_time()` returns seconds into the song, corrected for audio latency. With no song loaded it counts from `start_song()`, which is handy for tests |
 | `song/note.gd` | `Note`: one note's `time` (song seconds) and `input_id` (an int lane, or a lowercase gesture name) |
 | `song/chart.gd` | `Chart`: loads a chart JSON (title, audio file, bpm, offset, notes in beats), loads its audio, and builds `Note`s in seconds for a keyboard or gesture level. Hold notes are skipped for now |
+| `song/levels.json` | The level list shown on the start screen (see [Adding a level](#adding-a-level)) |
+| `song/level_catalog.gd` | `LevelCatalog`: reads and checks `levels.json` and groups the levels by difficulty. `GESTURE_INPUT_READY` switches hand-tracking levels on |
 | `song/savedCharts/` | One folder per song: the audio and its chart files (`PinkyUp_test.json` is a short, simple chart for testing) |
 | `gameplay/hit_judge.gd` | `HitJudge`: grades each routed input against the nearest matching note (PERFECT / GREAT / GOOD, with timing windows per difficulty), marks notes MISS once their window passes, and emits `note_judged(result)` |
 | `gameplay/note_highway.gd` | `NoteHighway`: draws the 4 lanes, hit line and falling notes (positioned only from `song_time()`), flashes pressed lanes and pops up each judgment |
@@ -43,13 +65,17 @@ The `.godot/` cache folder is created automatically and is git-ignored. Don't co
 | `gameplay/hud.gd` | `HUD`: shows score, accuracy, combo and the health bar. Only listens to `ScoreManager` |
 | `gameplay/level_controller.gd` | `LevelController`: ends the level as a loss when health hits 0, or as a win once every note is judged (after `end_delay`) or the song ends. Stops input and the song, then emits `level_finished(won)` |
 | `gameplay/end_screen.gd` | `EndScreen`: simple "YOU WIN!" / "YOU LOSE" panel with the final stats. Has an empty button row for the results screen (#32) |
+| `gameplay/game_state.gd` | `GameState` autoload: remembers the level picked on the start screen so the gameplay scene can load it |
+| `gameplay/gameplay.gd` / `.tscn` | The level scene: builds the level from `GameState.selected_level` (chart, input type, difficulty) with countdown, highway, HUD, win/lose and a temporary "Back to menu" button |
+| `ui/start_screen.gd` / `.tscn` | The main scene: title, level select built from `levels.json`, and Quit |
 | `tests/test_keyboard_input.gd` / `.tscn` | Manual test scene for `KeyboardInput` |
 | `tests/test_input_router.gd` / `.tscn` | Manual test scene for `InputRouter`: wires it to a `KeyboardInput` and prints each routed input |
 | `tests/test_hit_judge.gd` / `.tscn` | Manual test scene for `HitJudge` with evenly spaced generated notes |
 | `tests/test_chart_loader.gd` / `.tscn` | Manual test scene for `Chart`: loads `PinkyUp_test.json`, plays the song and judges key presses |
 | `tests/test_note_highway.gd` / `.tscn` | Same as the chart loader test, plus the falling-note highway |
 | `tests/test_score_hud.gd` / `.tscn` | Same as the highway test, plus `ScoreManager` and the `HUD` |
-| `tests/test_win_lose.gd` / `.tscn` | The full level so far: highway, scoring, HUD, `LevelController` and `EndScreen` |
+| `tests/test_win_lose.gd` / `.tscn` | The full level with `LevelController` and `EndScreen`, printing each judgment and the final stats |
+| `tests/test_motion_input.gd` / `.tscn` | Manual test scene for `MotionInput`: listens for gestures over UDP and judges a few test notes |
 | `inputs/*.py`, `song/*.py`, `tests/*.py` | Older Python prototypes and the hand-tracking test (see below) |
 
 ### How the pieces connect
@@ -99,8 +125,9 @@ KeyboardInput / MotionInput  --input_received(lane, time)-->  InputRouter
 - [x] `LevelController` and `EndScreen`: win/lose condition (#30)
 - [ ] Results screen with restart (#32)
 - [ ] Hold notes (the chart loader skips them for now) and gesture note visuals on the highway
-- [ ] `MotionInput`: the Python hand tracker can't run inside Godot, so it will run as a separate process and send results to Godot (e.g. over a local UDP socket). A GDScript `MotionInput extends InputSource` receives them and emits `input_received`, so the rest of the game works the same for both play styles
-- [ ] Replace the test scene as the main scene once a real menu/level exists
+- [x] `MotionInput`: the Python hand tracker runs as a separate process and sends gesture names to Godot over UDP; `MotionInput extends InputSource` receives them and emits `input_received`
+- [x] Start screen with level select (#31), built from `song/levels.json`
+- [ ] Turn on gesture levels (`GESTURE_INPUT_READY` in `song/level_catalog.gd`) once the highway draws gesture notes
 - [ ] Team to agree on final timing windows (`TIMING_WINDOWS` in `gameplay/hit_judge.gd`) and whether the third tier is called "good" or "okay"
 - [ ] Team to agree on final scoring and health values (`POINTS`, `ACCURACY_WEIGHTS` and `HEALTH_CHANGES` in `gameplay/score_manager.gd`)
 - [ ] `GestureInput` should lowercase sign names before emitting them (`HitJudge` already tolerates either case)
