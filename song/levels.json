@@ -1,0 +1,8 @@
+[
+	{
+		"name": "Pinky Up",
+		"difficulty": "medium",
+		"input": "keyboard",
+		"chart": "res://song/savedCharts/KatseyePinkyUp/PinkyUp_test.json"
+	}
+]
