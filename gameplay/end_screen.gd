@@ -8,20 +8,38 @@ extends CanvasLayer
 ##   getters at that moment, so they're the final numbers.
 ##
 ## WHO LISTENS TO IT:
-##   Nobody yet. It is display only and never changes game data. The full
-##   results screen with a restart button is issue #32; there is an empty
-##   button row at the bottom of the panel (see get_button_row()) ready for it.
+##   The gameplay scene (gameplay/gameplay.gd) listens to restart_pressed and
+##   menu_pressed and decides what they do. This screen never changes game
+##   data or scenes itself; it only shows the result and reports which button
+##   the player chose. That keeps it reusable: tests/test_win_lose.gd shows it
+##   without connecting the buttons at all.
 ##
 ## HOW THE GAME USES IT:
 ##   var end_screen: EndScreen = EndScreen.new()
 ##   add_child(end_screen)                 # starts hidden
+##   end_screen.restart_pressed.connect(_on_restart_pressed)
+##   end_screen.menu_pressed.connect(_on_menu_pressed)
 ##   level_controller.level_finished.connect(
 ##       func(won: bool) -> void: end_screen.show_result(won, score_manager))
+##
+## KEYBOARD (only while the screen is showing):
+##   - Restart has focus, so Enter (or Space) presses it.
+##   - R presses Restart from anywhere on the screen.
+##   - Arrow keys move focus between the buttons.
+##   Escape is handled by the gameplay scene, because it means "back to the
+##   menu" at any time, not just on this screen.
 ##
 ## LAYOUT (the nodes are built in code, so there is no .tscn to set up):
 ##   - A semi-transparent black rectangle over the whole window dims the game.
 ##   - A panel in the centre holds the title, a two-column table of stats
-##     (name on the left, value on the right) and the empty button row.
+##     (name on the left, value on the right) and a row of buttons:
+##     [Restart] [Back to menu].
+
+## Emitted when the player presses Restart (by click, Enter or R).
+signal restart_pressed()
+
+## Emitted when the player presses Back to menu.
+signal menu_pressed()
 
 ## Draw order. The HUD uses the default layer (1), so a higher layer puts this
 ## screen above the HUD as well as above the highway.
@@ -38,6 +56,7 @@ const LOSE_COLOR: Color = Color(0.9, 0.25, 0.25)
 var _title: Label = null
 var _stats: GridContainer = null
 var _button_row: HBoxContainer = null
+var _restart_button: Button = null
 
 
 # Builds every node, then hides the screen until show_result() is called.
@@ -51,7 +70,9 @@ var _button_row: HBoxContainer = null
 #           VBoxContainer (stacks its children top to bottom)
 #             Title (Label)
 #             Stats (GridContainer, 2 columns)
-#             ButtonRow (HBoxContainer, empty for now)
+#             ButtonRow (HBoxContainer)
+#               Restart (Button)
+#               Back to menu (Button)
 # Containers size and position their children automatically, so the panel
 # grows to fit its contents and stays centred whatever the window size.
 func _ready() -> void:
@@ -95,19 +116,25 @@ func _ready() -> void:
 	_stats.add_theme_constant_override("v_separation", 6)
 	column.add_child(_stats)
 
-	# Empty for now. Issue #32 adds Restart / Menu buttons here; centring it
-	# means buttons added later line up under the stats without extra layout.
+	# The buttons, centred under the stats. Restart comes first: it's the most
+	# common choice after a level, and it gets keyboard focus (see show_result()).
 	_button_row = HBoxContainer.new()
 	_button_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_button_row.add_theme_constant_override("separation", 16)
 	column.add_child(_button_row)
+
+	_restart_button = _add_button("Restart (R)")
+	_restart_button.pressed.connect(_on_restart_button_pressed)
+	var menu_button: Button = _add_button("Back to menu")
+	menu_button.pressed.connect(_on_menu_button_pressed)
 
 	visible = false
 
 
 # ---- showing the result ----
 
-# Fills in the title and stats, then shows the screen.
+# Fills in the title and stats, shows the screen, and gives Restart keyboard
+# focus so Enter restarts straight away.
 # The title says whether the player won, in green or red. The stats come
 # straight from score_manager's getters, so they match what the HUD showed at
 # the moment the level ended. Calling it again replaces the old stats rather
@@ -135,19 +162,59 @@ func show_result(won: bool, score_manager: ScoreManager) -> void:
 			_add_stat(HitJudge.Judgment.keys()[judgment], "%d" % counts[judgment])
 
 	visible = true
+	# Deferred so the focus is taken once the screen has actually become
+	# visible; a Control that isn't visible yet can't take focus.
+	_restart_button.call_deferred("grab_focus")
 
 
-# Hides the screen again, e.g. when a restart begins (issue #32).
+# Hides the screen again.
 func hide_result() -> void:
 	visible = false
 
 
-# The empty row under the stats where buttons can be added later (issue #32).
+# The row holding Restart and Back to menu, in case another button needs
+# adding next to them.
 func get_button_row() -> HBoxContainer:
 	return _button_row
 
 
+# ---- input ----
+
+# R presses Restart, but only while this screen is showing; otherwise R would
+# restart the level mid-song. The key press is marked as handled so nothing
+# else reacts to it. Enter needs no code here: Godot presses whichever button
+# has focus, and show_result() gives Restart the focus.
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	var key_event: InputEventKey = event as InputEventKey
+	if key_event != null and key_event.pressed and not key_event.echo and key_event.keycode == KEY_R:
+		get_viewport().set_input_as_handled()
+		_on_restart_button_pressed()
+
+
+# Runs when Restart is clicked (or pressed with Enter or R). Just reports it;
+# the gameplay scene decides how to restart.
+func _on_restart_button_pressed() -> void:
+	restart_pressed.emit()
+
+
+# Runs when Back to menu is clicked. Just reports it; the gameplay scene
+# decides how to leave.
+func _on_menu_button_pressed() -> void:
+	menu_pressed.emit()
+
+
 # ---- helpers ----
+
+# Makes a button with the given text, adds it to the button row and returns it.
+func _add_button(text: String) -> Button:
+	var button: Button = Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(200.0, 44.0)
+	_button_row.add_child(button)
+	return button
+
 
 # Adds one row to the stats table: the name on the left, the value on the
 # right. A 2-column GridContainer fills left to right, so adding two labels
