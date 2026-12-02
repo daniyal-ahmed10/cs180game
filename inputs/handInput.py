@@ -23,6 +23,8 @@ NORMAL_GESTURES = {
     (True, False, False, False): "pointing",
     (True, True, False, False): "peace",
     (True, False, False, True): "rock_on",
+    (True, True, True, True): "open_palm",
+    (False, False, False, True): "pinky_up",
 }
 
 
