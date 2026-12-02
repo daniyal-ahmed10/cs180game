@@ -32,6 +32,9 @@ const START_SCREEN_SCENE: String = "res://ui/start_screen.tscn"
 ## The scene that plays one level.
 const GAMEPLAY_SCENE: String = "res://gameplay/gameplay.tscn"
 
+## The account screen: log in or sign up.
+const ACCOUNT_SCREEN_SCENE: String = "res://ui/account_screen.tscn"
+
 ## The level the player picked, exactly as LevelCatalog returned it:
 ##   { "name": String, "difficulty": String, "input": String, "chart": String }
 ## Empty until a level has been picked.
@@ -50,6 +53,12 @@ func start_level(level: Dictionary) -> void:
 # "play again" or "last played" feature can still see it.
 func return_to_menu() -> void:
 	_change_scene(START_SCREEN_SCENE)
+
+
+# Goes to the account screen. The account screen sends the
+# player back with return_to_menu().
+func show_account_screen() -> void:
+	_change_scene(ACCOUNT_SCREEN_SCENE)
 
 
 # True once a level has been picked.

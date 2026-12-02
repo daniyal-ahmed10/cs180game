@@ -198,7 +198,7 @@ def submitscore(sub: ScoreSubmission, username: str = Depends(get_current_user))
     # save board to file
     leaderboard[sub.song] = boardArr
     save_leaderboard(leaderboard)
-    return "leaderboard.json updated"
+    return { "message": "leaderboard.json updated"}
 
 
 @app.get("/getleaderboard/{song}")
