@@ -34,6 +34,17 @@ extends CanvasLayer
 ##   - A panel in the centre holds the title, a two-column table of stats
 ##     (name on the left, value on the right) and a row of buttons:
 ##     [Restart] [Back to menu].
+##   - Under the panel, outside it, one button switches the panel between the
+##     stats and this song's leaderboard ("Leaderboard" / "Back to Stats").
+##
+## LEADERBOARD:
+##   A song's scores are stored under its song id: "<name> <input> <difficulty>",
+##   e.g. "Pinky Up keyboard medium" (see _song_id()). The same id is used to
+##   submit the score (when logged in) and to fetch the leaderboard.
+##   The scores are fetched with ApiClient.get_leaderboard(song_id) each time
+##   the player switches to the leaderboard, so the server address and the
+##   request code live in ApiClient only. While the leaderboard shows, the
+##   stats are hidden and its text takes their place in the panel.
 
 ## Emitted when the player presses Restart (by click, Enter or R).
 signal restart_pressed()
@@ -58,6 +69,12 @@ var _stats: GridContainer = null
 var _button_row: HBoxContainer = null
 var _restart_button: Button = null
 
+var _leaderboard_button: Button = null   # outside the panel; toggles stats <-> leaderboard
+var _leaderboard_label: Label = null     # the leaderboard text, inside the panel
+var _showing_leaderboard: bool = false
+var _songname: String = ""               # the song id (see _song_id()) for this result
+var _request_id: int = 0                 # bumped to make a late leaderboard answer be ignored
+
 
 # Builds every node, then hides the screen until show_result() is called.
 #
@@ -65,14 +82,17 @@ var _restart_button: Button = null
 #   EndScreen (CanvasLayer)
 #     Dim (ColorRect, fills the window)
 #     CenterContainer (fills the window and centres its child)
-#       PanelContainer (dark rounded box)
-#         MarginContainer (padding inside the box)
-#           VBoxContainer (stacks its children top to bottom)
-#             Title (Label)
-#             Stats (GridContainer, 2 columns)
-#             ButtonRow (HBoxContainer)
-#               Restart (Button)
-#               Back to menu (Button)
+#       VBoxContainer (stacks the box and the toggle button)
+#         PanelContainer (dark rounded box)
+#           MarginContainer (padding inside the box)
+#             VBoxContainer (stacks its children top to bottom)
+#               Title (Label)
+#               Stats (GridContainer, 2 columns)
+#               ButtonRow (HBoxContainer)
+#                 Restart (Button)
+#                 Back to menu (Button)
+#               Leaderboard text (Label, hidden until toggled)
+#         Leaderboard / Back to Stats (Button, outside the box)
 # Containers size and position their children automatically, so the panel
 # grows to fit its contents and stays centred whatever the window size.
 func _ready() -> void:
@@ -94,7 +114,13 @@ func _ready() -> void:
 	panel_style.bg_color = PANEL_COLOR
 	panel_style.set_corner_radius_all(12)
 	panel.add_theme_stylebox_override("panel", panel_style)
-	center.add_child(panel)
+
+	# outer stacks the panel and, underneath it, the Leaderboard/Stats toggle,
+	# so that button sits outside the box and the pair stays centred together.
+	var outer: VBoxContainer = VBoxContainer.new()
+	outer.add_theme_constant_override("separation", 16)
+	center.add_child(outer)
+	outer.add_child(panel)
 
 	var margin: MarginContainer = MarginContainer.new()
 	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
@@ -127,6 +153,22 @@ func _ready() -> void:
 	_restart_button.pressed.connect(_on_restart_button_pressed)
 	var menu_button: Button = _add_button("Back to menu")
 	menu_button.pressed.connect(_on_menu_button_pressed)
+
+	# Leaderboard text: sits in the panel below the buttons, but only shows
+	# while the leaderboard view is on (the stats are hidden then).
+	_leaderboard_label = Label.new()
+	_leaderboard_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_leaderboard_label.add_theme_font_size_override("font_size", 22)
+	_leaderboard_label.visible = false
+	column.add_child(_leaderboard_label)
+
+	# The toggle: below the panel, not inside it.
+	_leaderboard_button = Button.new()
+	_leaderboard_button.text = "Leaderboard"
+	_leaderboard_button.custom_minimum_size = Vector2(240.0, 48.0)
+	_leaderboard_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_leaderboard_button.pressed.connect(_on_leaderboard_button_pressed)
+	outer.add_child(_leaderboard_button)
 
 	visible = false
 
@@ -161,6 +203,14 @@ func show_result(won: bool, score_manager: ScoreManager) -> void:
 		for judgment: int in HitJudge.Judgment.values():
 			_add_stat(HitJudge.Judgment.keys()[judgment], "%d" % counts[judgment])
 
+	# Always open on the stats, even if the leaderboard was showing last time.
+	_songname = _song_id()
+	_show_stats_view()
+
+	# submit the score if logged in
+	if ApiClient.loggedin() and score_manager != null:
+		ApiClient.submit_score(_songname, score_manager.get_score())
+
 	visible = true
 	# Deferred so the focus is taken once the screen has actually become
 	# visible; a Control that isn't visible yet can't take focus.
@@ -169,6 +219,7 @@ func show_result(won: bool, score_manager: ScoreManager) -> void:
 
 # Hides the screen again.
 func hide_result() -> void:
+	_show_stats_view()
 	visible = false
 
 
@@ -176,6 +227,82 @@ func hide_result() -> void:
 # adding next to them.
 func get_button_row() -> HBoxContainer:
 	return _button_row
+
+
+# ---- leaderboard ----
+
+# Runs when the toggle button below the panel is pressed: switches between the
+# stats and the leaderboard. Going to the leaderboard asks the server for the
+# current scores, so it is never stale.
+func _on_leaderboard_button_pressed() -> void:
+	if _showing_leaderboard:
+		_show_stats_view()
+		return
+
+	_showing_leaderboard = true
+	_stats.visible = false
+	_leaderboard_label.text = "Loading leaderboard..."
+	_leaderboard_label.visible = true
+	_leaderboard_button.text = "Back to Stats"
+	_load_leaderboard()
+
+
+# Shows the stats and hides the leaderboard. Also makes any leaderboard answer
+# still on its way get ignored, so it can't write into the hidden label.
+func _show_stats_view() -> void:
+	_showing_leaderboard = false
+	_request_id += 1
+	if _stats != null:
+		_stats.visible = true
+	if _leaderboard_label != null:
+		_leaderboard_label.visible = false
+	if _leaderboard_button != null:
+		_leaderboard_button.text = "Leaderboard"
+
+
+# Fetches this song's leaderboard through ApiClient and shows it in the label.
+#
+# Step by step:
+#   1. Note which request this is (_request_id) and which song it is for.
+#   2. Wait for ApiClient.get_leaderboard(). It answers { "<song id>": [ { "<player>":
+#      <score> }, ... ] }, best first, or { "no scores": 0 } when the song has none.
+#   3. Show the answer, unless the player has since switched back to the stats,
+#      pressed the button again, or left the screen: then it's stale, so drop it.
+# If ApiClient can't reach the server it may never answer; the label then stays
+# on "Loading leaderboard..." (ApiClient doesn't handle a downed server yet).
+func _load_leaderboard() -> void:
+	_request_id += 1
+	var my_request: int = _request_id
+	var song: String = _songname
+
+	var result: Dictionary = await ApiClient.get_leaderboard(song)
+
+	if not is_inside_tree() or not _showing_leaderboard or my_request != _request_id:
+		return
+	_leaderboard_label.text = _format_leaderboard(result, song)
+
+
+# Turns ApiClient's answer into lines like "1. sam - 4200". Anything that isn't
+# a list of scores for song (no scores yet, an empty answer) gives a short message.
+func _format_leaderboard(result: Dictionary, song: String) -> String:
+	if not (result.get(song) is Array):
+		return "No scores yet."
+
+	var lines: PackedStringArray = PackedStringArray()
+	var rank: int = 1
+	for row: Variant in result[song]:
+		if not (row is Dictionary):
+			continue
+		for player: Variant in row:
+			lines.append("%d. %s - %d" % [rank, str(player), int(row[player])])
+			rank += 1
+	return "\n".join(lines) if not lines.is_empty() else "No scores yet."
+
+
+# backend stores song id as [name] [input] [diff]
+func _song_id() -> String:
+	var level: Dictionary = GameState.selected_level
+	return "%s %s %s" % [level.get("name", ""), level.get("input", ""), level.get("difficulty", "")]
 
 
 # ---- input ----

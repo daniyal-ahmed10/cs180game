@@ -17,6 +17,7 @@ config/features=PackedStringArray("4.3")
 [autoload]
 
 GameState="*res://gameplay/game_state.gd"
+ApiClient="*res://backend/api_client.gd"
 
 [input]
 

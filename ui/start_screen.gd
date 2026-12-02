@@ -20,6 +20,7 @@ extends Control
 ##   [level]       [Pinky Up]    No levels yet
 ##   coming soon
 ##               [Quit]
+## plus an [ACCOUNT] button pinned to the top-left corner of the window.
 
 ## Heading and input description for each difficulty's section. The keys
 ## must match LevelCatalog.DIFFICULTIES.
@@ -44,6 +45,9 @@ const NOTE_COLOR: Color = Color(0.55, 0.55, 0.6)
 ## Width of each difficulty column, in pixels. Wide enough for a song name
 ## and the "coming soon" note without the three columns touching.
 const SECTION_WIDTH: float = 260.0
+
+## Gap between the ACCOUNT button and the top-left corner of the window, in pixels.
+const ACCOUNT_MARGIN: float = 16.0
 
 var _first_playable_button: Button = null   # gets keyboard focus, so Enter starts it
 
@@ -80,6 +84,15 @@ func _ready() -> void:
 	quit_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	quit_button.pressed.connect(_on_quit_pressed)
 	column.add_child(quit_button)
+
+	# ACCOUNT: pinned to the top-left corner. It's added after the centred
+	# layout so it draws on top of it and still receives clicks.
+	var account_button: Button = Button.new()
+	account_button.text = "ACCOUNT"
+	account_button.custom_minimum_size = Vector2(140.0, 40.0)
+	account_button.position = Vector2(ACCOUNT_MARGIN, ACCOUNT_MARGIN)
+	account_button.pressed.connect(_on_account_pressed)
+	add_child(account_button)
 
 	# Give the first playable level keyboard focus, so arrow keys and Enter
 	# work without a mouse. Falls back to Quit if nothing is playable.
@@ -171,6 +184,11 @@ func _make_level_button(level: Dictionary) -> Control:
 # during the switch, which is why the level has to live in GameState.
 func _on_level_pressed(level: Dictionary) -> void:
 	GameState.start_level(level)
+
+
+# Runs when ACCOUNT is clicked. Opens the log in / sign up screen.
+func _on_account_pressed() -> void:
+	GameState.show_account_screen()
 
 
 # Runs when Quit is clicked. Closes the game.
