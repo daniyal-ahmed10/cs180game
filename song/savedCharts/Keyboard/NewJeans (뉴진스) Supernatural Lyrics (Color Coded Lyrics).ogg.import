@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dr0jivxv5w1n6"
+path="res://.godot/imported/NewJeans (뉴진스) Supernatural Lyrics (Color Coded Lyrics).ogg-cb58e9cac31cdfc8ed0216a418fb4124.oggvorbisstr"
+
+[deps]
+
+source_file="res://song/savedCharts/Keyboard/NewJeans (뉴진스) Supernatural Lyrics (Color Coded Lyrics).ogg"
+dest_files=["res://.godot/imported/NewJeans (뉴진스) Supernatural Lyrics (Color Coded Lyrics).ogg-cb58e9cac31cdfc8ed0216a418fb4124.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

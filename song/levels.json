@@ -10,5 +10,35 @@
 		"difficulty": "medium",
 		"input": "keyboard",
 		"chart": "res://song/savedCharts/KatseyePinkyUp/PinkyUp_test.json"
+	},
+	{
+		"name": "Twinkle Twinkle Little Star",
+		"difficulty": "easy",
+		"input": "gesture",
+		"chart": "res://song/savedCharts/Gesture/TwinkleTwinkleLittleStar.json"
+	},
+	{
+		"name": "Supernatural",
+		"difficulty": "medium",
+		"input": "keyboard",
+		"chart": "res://song/savedCharts/Keyboard/SupernaturalMedium.json"
+	},
+	{
+		"name": "Let Down",
+		"difficulty": "medium",
+		"input": "keyboard",
+		"chart": "res://song/savedCharts/Keyboard/LetDownMedium.json"
+	},
+	{
+		"name": "Supernatural",
+		"difficulty": "hard",
+		"input": "keyboard",
+		"chart": "res://song/savedCharts/Keyboard/SupernaturalHard.json"
+	},
+	{
+		"name": "Let Down",
+		"difficulty": "hard",
+		"input": "keyboard",
+		"chart": "res://song/savedCharts/Keyboard/LetDownHard.json"
 	}
 ]

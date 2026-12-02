@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ddgbuvx4na0rj"
+path="res://.godot/imported/Let Down - Radiohead - Lyrics.ogg-8469fafe2ab0112eb4c8af6cb8c6c60e.oggvorbisstr"
+
+[deps]
+
+source_file="res://song/savedCharts/Keyboard/Let Down - Radiohead - Lyrics.ogg"
+dest_files=["res://.godot/imported/Let Down - Radiohead - Lyrics.ogg-8469fafe2ab0112eb4c8af6cb8c6c60e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
