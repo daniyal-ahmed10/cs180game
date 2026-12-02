@@ -17,8 +17,11 @@ extends Node
 ##   on-screen 3-2-1 countdown. See the README's "How the pieces connect".
 ##
 ## WHERE IT SENDS THE PLAYER:
-##   Escape, or "Back to menu" on the end screen, calls
-##   GameState.return_to_menu(), which switches back to the start screen.
+##   - Escape (at any time), or "Back to menu" on the end screen, calls
+##     GameState.return_to_menu(), which switches back to the start screen.
+##   - "Restart" on the end screen (or Enter / R there) calls
+##     GameState.start_level() with this same level, which loads a brand-new
+##     copy of this scene (see _on_restart_pressed()).
 ##   Switching scenes frees this whole scene, which stops the song and closes
 ##   MotionInput's network port.
 
@@ -39,6 +42,7 @@ var _level_controller: LevelController
 var _end_screen: EndScreen
 var _countdown_label: Label
 var _countdown_left: float = -1.0   # seconds until the song starts; below 0 means not counting
+var _leaving: bool = false          # true once a scene change has been asked for
 
 
 # Builds the level from the selected level's entry and starts the countdown.
@@ -134,7 +138,8 @@ func _ready() -> void:
 
 	_end_screen = EndScreen.new()
 	add_child(_end_screen)
-	_add_back_button()
+	_end_screen.restart_pressed.connect(_on_restart_pressed)
+	_end_screen.menu_pressed.connect(_on_menu_pressed)
 
 	_build_countdown()
 	_countdown_left = COUNTDOWN_SECONDS
@@ -164,7 +169,7 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
 		get_viewport().set_input_as_handled()
-		GameState.return_to_menu()
+		_on_menu_pressed()
 
 
 # ---- choosing the level ----
@@ -185,7 +190,7 @@ func _pick_level() -> Dictionary:
 # Reports why the level can't be played and goes back to the start screen.
 func _fail(message: String) -> void:
 	push_error("Gameplay: " + message)
-	GameState.return_to_menu()
+	_on_menu_pressed()
 
 
 # ---- end of level ----
@@ -196,15 +201,43 @@ func _on_level_finished(won: bool) -> void:
 	_end_screen.show_result(won, _score_manager)
 
 
-# Puts a temporary "Back to menu" button in the end screen's button row. It
-# sits there hidden with the rest of the end screen until the level ends.
-# The full results screen with restart is issue #32 and will replace this.
-func _add_back_button() -> void:
-	var back_button: Button = Button.new()
-	back_button.text = "Back to menu"
-	back_button.custom_minimum_size = Vector2(200.0, 44.0)
-	back_button.pressed.connect(GameState.return_to_menu)
-	_end_screen.get_button_row().add_child(back_button)
+# Runs when the player chooses Restart on the end screen (click, Enter or R).
+#
+# How Restart gets the same level back, step by step:
+#   1. _level is the entry this scene was built from in _ready(): the one the
+#      start screen stored in GameState, or the F6 fallback level.
+#   2. GameState.start_level(_level) stores it as the selected level again
+#      and asks Godot to change to gameplay.tscn, the scene already showing.
+#   3. At the end of the frame Godot frees this whole scene, including the
+#      Conductor, input sources, HitJudge, ScoreManager, HUD and EndScreen.
+#   4. It then loads a fresh gameplay.tscn, whose _ready() reads the same
+#      level from GameState and builds everything again from scratch.
+#
+# Why everything starts fresh: nothing from the old attempt is reused, so
+# nothing has to be reset by hand.
+#   - The chart file is read again and its notes rebuilt. This matters because
+#     HitJudge marks each Note as judged; reusing the old notes would leave
+#     every one of them already hit or missed.
+#   - The new ScoreManager starts at 0 score, 0 combo, 100% accuracy and full
+#     health, with all judgment counts at 0.
+#   - The new Conductor starts the song from the beginning, the new
+#     LevelController has counted no notes, and the countdown starts at 3.
+# Adding new per-attempt state later can't break restart either, because it
+# will be built fresh along with everything else.
+func _on_restart_pressed() -> void:
+	if _leaving:
+		return
+	_leaving = true
+	GameState.start_level(_level)
+
+
+# Runs when the player chooses Back to menu on the end screen, presses Escape,
+# or the level can't be loaded. Switches to the start screen.
+func _on_menu_pressed() -> void:
+	if _leaving:
+		return
+	_leaving = true
+	GameState.return_to_menu()
 
 
 # ---- countdown ----

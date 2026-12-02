@@ -64,9 +64,9 @@ The `.godot/` cache folder is created automatically and is git-ignored. Don't co
 | `gameplay/score_manager.gd` | `ScoreManager`: turns judgments into score, combo, max combo, accuracy, health and judgment counts. Emits `*_changed` signals and `health_depleted()` |
 | `gameplay/hud.gd` | `HUD`: shows score, accuracy, combo and the health bar. Only listens to `ScoreManager` |
 | `gameplay/level_controller.gd` | `LevelController`: ends the level as a loss when health hits 0, or as a win once every note is judged (after `end_delay`) or the song ends. Stops input and the song, then emits `level_finished(won)` |
-| `gameplay/end_screen.gd` | `EndScreen`: simple "YOU WIN!" / "YOU LOSE" panel with the final stats. Has an empty button row for the results screen (#32) |
+| `gameplay/end_screen.gd` | `EndScreen`: "YOU WIN!" / "YOU LOSE" panel with the final stats and **Restart** / **Back to menu** buttons (Enter or R restarts). Emits `restart_pressed` / `menu_pressed`, which the gameplay scene handles |
 | `gameplay/game_state.gd` | `GameState` autoload: remembers the level picked on the start screen so the gameplay scene can load it |
-| `gameplay/gameplay.gd` / `.tscn` | The level scene: builds the level from `GameState.selected_level` (chart, input type, difficulty) with countdown, highway, HUD, win/lose and a temporary "Back to menu" button |
+| `gameplay/gameplay.gd` / `.tscn` | The level scene: builds the level from `GameState.selected_level` (chart, input type, difficulty) with countdown, highway, HUD and win/lose. Handles the end screen's Restart (replays the same level from scratch) and Back to menu |
 | `ui/start_screen.gd` / `.tscn` | The main scene: title, level select built from `levels.json`, and Quit |
 | `tests/test_keyboard_input.gd` / `.tscn` | Manual test scene for `KeyboardInput` |
 | `tests/test_input_router.gd` / `.tscn` | Manual test scene for `InputRouter`: wires it to a `KeyboardInput` and prints each routed input |
@@ -123,7 +123,7 @@ KeyboardInput / MotionInput  --input_received(lane, time)-->  InputRouter
 - [x] `NoteHighway`: falling notes, hit line, lane flash and judgment popups
 - [x] `ScoreManager` and `HUD`: score, combo, accuracy and health (#29)
 - [x] `LevelController` and `EndScreen`: win/lose condition (#30)
-- [ ] Results screen with restart (#32)
+- [x] Results screen with restart (#32)
 - [ ] Hold notes (the chart loader skips them for now) and gesture note visuals on the highway
 - [x] `MotionInput`: the Python hand tracker runs as a separate process and sends gesture names to Godot over UDP; `MotionInput extends InputSource` receives them and emits `input_received`
 - [x] Start screen with level select (#31), built from `song/levels.json`
