@@ -28,12 +28,12 @@ const KEY_LETTERS: Array[String] = ["D", "F", "J", "K"]
 
 const GESTURE_FOOTER_LABELS: Array[String] = ["FIST", "PALM", "PEACE", "PINKY UP"]
 
-## Note colour per lane.
+## Note colour per lane. UPDATED SO EACH HAND GETSTURE HAS A DIFFERENT COLOR FOR EASE AND LOWER CONFUSION. 
 const NOTE_COLORS: Array[Color] = [
-	Color(0.95, 0.35, 0.45),
-	Color(0.35, 0.75, 0.95),
-	Color(0.35, 0.75, 0.95),
-	Color(0.95, 0.35, 0.45),
+	Color(0.95, 0.35, 0.45), # Lane 0: Coral Red (FIST)
+	Color(0.35, 0.75, 0.95), # Lane 1: Sky Blue (PALM)
+	Color(0.35, 0.90, 0.55), # Lane 2: Mint Green (PEACE)
+	Color(0.95, 0.55, 0.85), # Lane 3: Katseye Pink (PINKY UP)
 ]
 
 ## Popup text colour per judgment, indexed by HitJudge.Judgment.
