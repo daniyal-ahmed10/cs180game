@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ritmo"
-run/main_scene="res://ui/start_screen.tscn"
+run/main_scene="res://tests/test_keyboard_input.tscn"
 config/features=PackedStringArray("4.3")
 
 [autoload]

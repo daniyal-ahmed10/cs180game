@@ -26,12 +26,14 @@ const LANE_COUNT: int = 4
 ## Key letter shown under each lane. Matches KeyboardInput's default keys.
 const KEY_LETTERS: Array[String] = ["D", "F", "J", "K"]
 
-## Note colour per lane.
+const GESTURE_FOOTER_LABELS: Array[String] = ["ROCK", "PALM", "PEACE", "PINKY UP"]
+
+## Note colour per lane. UPDATED SO EACH HAND GETSTURE HAS A DIFFERENT COLOR FOR EASE AND LOWER CONFUSION. 
 const NOTE_COLORS: Array[Color] = [
-	Color(0.95, 0.35, 0.45),
-	Color(0.35, 0.75, 0.95),
-	Color(0.35, 0.75, 0.95),
-	Color(0.95, 0.35, 0.45),
+	Color(0.95, 0.35, 0.45), # Lane 0: Coral Red (FIST)
+	Color(0.35, 0.75, 0.95), # Lane 1: Sky Blue (PALM)
+	Color(0.35, 0.90, 0.55), # Lane 2: Mint Green (PEACE)
+	Color(0.95, 0.55, 0.85), # Lane 3: Katseye Pink (PINKY UP)
 ]
 
 ## Popup text colour per judgment, indexed by HitJudge.Judgment.
@@ -48,6 +50,28 @@ const LANE_BORDER_COLOR: Color = Color(0.3, 0.3, 0.35)
 const HIT_LINE_COLOR: Color = Color(1.0, 1.0, 1.0)
 const MISS_COLOR: Color = Color(0.45, 0.45, 0.45)
 
+
+const GESTURE_LANES: Dictionary = {
+	"rock_on": 0,
+	"open_palm": 1,
+	"peace": 2,
+	"pinky_up": 3,
+	"pointing": 0,
+	"index_touch": 1,
+}
+
+const GESTURE_LABELS: Dictionary = {
+	"rock": "ROCK",
+	"open_palm": "PALM",
+	"peace": "PEACE",
+	"pinky_up": "PINKY UP",
+	"pointing": "POINT",
+	"rock_on": "ROCK",
+	"index_touch": "TOUCH",
+
+}
+
+
 ## Width of one lane, in pixels.
 @export var lane_width: float = 100.0
 
@@ -63,6 +87,9 @@ const MISS_COLOR: Color = Color(0.45, 0.45, 0.45)
 
 ## Height of a note rectangle, in pixels.
 @export var note_height: float = 20.0
+
+@export var gesture_note_height: float = 36.0
+
 
 ## How long a lane stays bright after its key is pressed, in seconds.
 @export var lane_flash_time: float = 0.1
@@ -85,6 +112,7 @@ var _popup_left: float = 0.0
 var _popup: Label = null
 var _key_labels: Array[Label] = []
 
+var _is_gesture_mode: bool = false
 
 # Builds the key letter labels and the judgment popup, and keeps the layout
 # centred when the window is resized.
@@ -103,6 +131,7 @@ func _ready() -> void:
 	_popup.visible = false
 	add_child(_popup)
 
+	_update_footer_labels()
 	get_viewport().size_changed.connect(_layout_labels)
 	_layout_labels()
 
@@ -156,6 +185,9 @@ func set_notes(notes: Array[Note]) -> void:
 	_notes.sort_custom(func(a: Note, b: Note) -> bool: return a.time < b.time)
 	_next_spawn = 0
 
+	_is_gesture_mode = not _notes.is_empty() and _is_text(_notes[0].input_id)
+	_update_footer_labels()
+
 
 # Connects judge.note_judged so hits and misses update the notes and popup.
 # Any previously set HitJudge is disconnected first.
@@ -185,12 +217,30 @@ func _spawn_notes(time: float) -> void:
 	while _next_spawn < _notes.size() and _notes[_next_spawn].time - time <= lookahead:
 		var note: Note = _notes[_next_spawn]
 		_next_spawn += 1
-		if note.judged or not _is_lane(note.input_id):
+
+		var lane: int = _lane_for(note.input_id)
+		if note.judged or lane < 0:
 			continue
+		
+		var is_gesture: bool = _is_text(note.input_id)
+		var h: float = gesture_note_height if is_gesture else note_height
+
 		var rect: ColorRect = ColorRect.new()
-		rect.color = NOTE_COLORS[note.input_id]
-		rect.size = Vector2(lane_width - 8.0, note_height)
+		rect.color = NOTE_COLORS[lane]
+		rect.size = Vector2(lane_width - 8.0, h)
 		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		if is_gesture:
+			var key: String = String(note.input_id).to_lower()
+			var label: Label = Label.new()
+			label.text = GESTURE_LABELS.get(key, key.to_upper())
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			label.add_theme_font_size_override("font_size", 15)
+			label.add_theme_color_override("font_color", Color.BLACK)
+			label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			rect.add_child(label)
+
 		add_child(rect)
 		_visuals[note] = rect
 
@@ -200,16 +250,20 @@ func _spawn_notes(time: float) -> void:
 # Rectangles that fall off the bottom of the window are freed, in case no
 # HitJudge is reporting misses.
 func _move_notes(time: float) -> void:
-	var bottom: float = get_viewport_rect().size.y + note_height
+	var bottom: float = get_viewport_rect().size.y + gesture_note_height
 	for visuals: Dictionary in [_visuals, _missed]:
 		for note: Note in visuals.keys():
 			var rect: ColorRect = visuals[note]
+
+			# NEW: Resolve lane index via _lane_for() and read rect.size.y dynamically instead of assuming note.input_id is an int.
+			var lane: int = _lane_for(note.input_id)
+			var h: float = rect.size.y
 			var y: float = hit_line_y - (note.time - time) * scroll_speed
-			if y - note_height / 2.0 > bottom:
+			if y - h / 2.0 > bottom:
 				rect.queue_free()
 				visuals.erase(note)
 				continue
-			rect.position = Vector2(_lane_left() + note.input_id * lane_width + 4.0, y - note_height / 2.0)
+			rect.position = Vector2(_lane_left() + lane * lane_width + 4.0, y - h / 2.0)
 
 
 # Frees every note rectangle.
@@ -253,9 +307,9 @@ func _on_note_judged(result: Dictionary) -> void:
 # Runs for every routed input. Int lanes flash; anything else (gesture
 # names) is ignored for now.
 func _on_input_routed(input_id: Variant, _song_time: Variant) -> void:
-	if _is_lane(input_id):
-		_flash_left[input_id] = lane_flash_time
-
+	var lane: int = _lane_for(input_id)
+	if lane >= 0:
+		_flash_left[lane] = lane_flash_time
 
 # ---- helpers ----
 
@@ -265,6 +319,13 @@ func _show_popup(judgment: int) -> void:
 	_popup.add_theme_color_override("font_color", JUDGMENT_COLORS[judgment])
 	_popup.visible = true
 	_popup_left = popup_time
+
+func _update_footer_labels() -> void:
+	if _key_labels.is_empty():
+		return
+	var labels: Array[String] = GESTURE_FOOTER_LABELS if _is_gesture_mode else KEY_LETTERS
+	for i in LANE_COUNT:
+		_key_labels[i].text = labels[i]
 
 
 # Positions the key letters under their lanes and the popup above the hit line.
@@ -283,6 +344,14 @@ func _lane_left() -> float:
 	return (get_viewport_rect().size.x - LANE_COUNT * lane_width) / 2.0
 
 
+func _lane_for(input_id: Variant) -> int:
+	if typeof(input_id) == TYPE_INT and input_id >= 0 and input_id < LANE_COUNT:
+		return input_id
+	if _is_text(input_id):
+		return GESTURE_LANES.get(String(input_id).to_lower(), -1)
+	return -1
+
+
 # True if input_id is an int lane this highway draws (0 to LANE_COUNT - 1).
-func _is_lane(input_id: Variant) -> bool:
-	return typeof(input_id) == TYPE_INT and input_id >= 0 and input_id < LANE_COUNT
+func _is_text(value: Variant) -> bool:
+	return typeof(value) == TYPE_STRING or typeof(value) == TYPE_STRING_NAME

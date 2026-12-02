@@ -20,7 +20,6 @@ const KNOWN_GESTURES: PackedStringArray = [
 	"peace",
 	"rock_on",
 	"index_touch",
-	"korean_heart",
 ]
 
 # Send to UDP Port Defined in input_source

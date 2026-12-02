@@ -23,6 +23,8 @@ NORMAL_GESTURES = {
     (True, False, False, False): "pointing",
     (True, True, False, False): "peace",
     (True, False, False, True): "rock_on",
+    (True, True, True, True): "open_palm",
+    (False, False, False, True): "pinky_up",
 }
 
 
@@ -49,8 +51,6 @@ def classify_hands(all_hand_landmarks) -> str | None:
     idx, mid, ring, pinky = _finger_states(hand)
 
     #SPECIAL MOVE NO.2
-    if not any([mid, ring, pinky]) and _dist(hand[4], hand[8]) < 0.06:
-        return "korean_heart"
 
     return NORMAL_GESTURES.get((idx, mid, ring, pinky))
 

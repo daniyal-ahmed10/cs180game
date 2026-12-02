@@ -1,6 +1,12 @@
 [
 	{
 		"name": "Pinky Up",
+		"difficulty": "easy",
+		"input": "gesture",
+		"chart": "res://song/savedCharts/KatseyePinkyUp/PinkyUp_gesture.json"
+	},
+	{
+		"name": "Pinky Up",
 		"difficulty": "medium",
 		"input": "keyboard",
 		"chart": "res://song/savedCharts/KatseyePinkyUp/PinkyUp_test.json"
