@@ -26,7 +26,7 @@ const LANE_COUNT: int = 4
 ## Key letter shown under each lane. Matches KeyboardInput's default keys.
 const KEY_LETTERS: Array[String] = ["D", "F", "J", "K"]
 
-const GESTURE_FOOTER_LABELS: Array[String] = ["FIST", "PALM", "PEACE", "PINKY UP"]
+const GESTURE_FOOTER_LABELS: Array[String] = ["ROCK", "PALM", "PEACE", "PINKY UP"]
 
 ## Note colour per lane. UPDATED SO EACH HAND GETSTURE HAS A DIFFERENT COLOR FOR EASE AND LOWER CONFUSION. 
 const NOTE_COLORS: Array[Color] = [
@@ -52,18 +52,16 @@ const MISS_COLOR: Color = Color(0.45, 0.45, 0.45)
 
 
 const GESTURE_LANES: Dictionary = {
-	"fist": 0,
+	"rock_on": 0,
 	"open_palm": 1,
 	"peace": 2,
 	"pinky_up": 3,
 	"pointing": 0,
-	"rock_on": 3,
 	"index_touch": 1,
-
 }
 
 const GESTURE_LABELS: Dictionary = {
-	"fist": "FIST",
+	"rock": "ROCK",
 	"open_palm": "PALM",
 	"peace": "PEACE",
 	"pinky_up": "PINKY UP",
