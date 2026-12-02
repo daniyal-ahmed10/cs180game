@@ -242,8 +242,8 @@ func _spawn_notes(time: float) -> void:
 			label.add_theme_color_override("font_color", Color.BLACK)
 			label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			rect.add_child(label)
-		
-		add_child(label)
+
+		add_child(rect)
 		_visuals[note] = rect
 
 

@@ -54,7 +54,7 @@ const REQUIRED_FIELDS: Array[String] = ["name", "difficulty", "input", "chart"]
 ## InputRouter, but NoteHighway doesn't draw gesture notes yet (it only draws
 ## int lanes 0-3), so a gesture level would play with nothing on screen to
 ## follow. Set this to true once the highway can show gesture notes.
-const GESTURE_INPUT_READY: bool = false
+const GESTURE_INPUT_READY: bool = true
 ## ============================================================================
 
 
