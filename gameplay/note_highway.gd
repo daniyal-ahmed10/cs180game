@@ -59,7 +59,7 @@ const GESTURE_LANES: Dictionary = {
 	"pointing": 0,
 	"rock_on": 3,
 	"index_touch": 1,
-	"korean_heart": 2,
+
 }
 
 const GESTURE_LABELS: Dictionary = {
@@ -70,7 +70,7 @@ const GESTURE_LABELS: Dictionary = {
 	"pointing": "POINT",
 	"rock_on": "ROCK",
 	"index_touch": "TOUCH",
-	"korean_heart": "HEART",
+
 }
 
 

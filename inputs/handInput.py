@@ -51,8 +51,6 @@ def classify_hands(all_hand_landmarks) -> str | None:
     idx, mid, ring, pinky = _finger_states(hand)
 
     #SPECIAL MOVE NO.2
-    if not any([mid, ring, pinky]) and _dist(hand[4], hand[8]) < 0.06:
-        return "korean_heart"
 
     return NORMAL_GESTURES.get((idx, mid, ring, pinky))
 
