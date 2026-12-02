@@ -252,16 +252,20 @@ func _spawn_notes(time: float) -> void:
 # Rectangles that fall off the bottom of the window are freed, in case no
 # HitJudge is reporting misses.
 func _move_notes(time: float) -> void:
-	var bottom: float = get_viewport_rect().size.y + note_height
+	var bottom: float = get_viewport_rect().size.y + gesture_note_height
 	for visuals: Dictionary in [_visuals, _missed]:
 		for note: Note in visuals.keys():
 			var rect: ColorRect = visuals[note]
+
+			# NEW: Resolve lane index via _lane_for() and read rect.size.y dynamically instead of assuming note.input_id is an int.
+			var lane: int = _lane_for(note.input_id)
+			var h: float = rect.size.y
 			var y: float = hit_line_y - (note.time - time) * scroll_speed
-			if y - note_height / 2.0 > bottom:
+			if y - h / 2.0 > bottom:
 				rect.queue_free()
 				visuals.erase(note)
 				continue
-			rect.position = Vector2(_lane_left() + note.input_id * lane_width + 4.0, y - note_height / 2.0)
+			rect.position = Vector2(_lane_left() + lane * lane_width + 4.0, y - h / 2.0)
 
 
 # Frees every note rectangle.
@@ -305,9 +309,9 @@ func _on_note_judged(result: Dictionary) -> void:
 # Runs for every routed input. Int lanes flash; anything else (gesture
 # names) is ignored for now.
 func _on_input_routed(input_id: Variant, _song_time: Variant) -> void:
-	if _is_lane(input_id):
-		_flash_left[input_id] = lane_flash_time
-
+	var lane: int = _lane_for(input_id)
+	if lane >= 0:
+		_flash_left[lane] = lane_flash_time
 
 # ---- helpers ----
 
@@ -317,6 +321,13 @@ func _show_popup(judgment: int) -> void:
 	_popup.add_theme_color_override("font_color", JUDGMENT_COLORS[judgment])
 	_popup.visible = true
 	_popup_left = popup_time
+
+func _update_footer_labels() -> void:
+	if _key_labels.is_empty():
+		return
+	var labels: Array[String] = GESTURE_FOOTER_LABELS if _is_gesture_mode else KEY_LETTERS
+	for i in LANE_COUNT:
+		_key_labels[i].text = labels[i]
 
 
 # Positions the key letters under their lanes and the popup above the hit line.
@@ -335,6 +346,14 @@ func _lane_left() -> float:
 	return (get_viewport_rect().size.x - LANE_COUNT * lane_width) / 2.0
 
 
+func _lane_for(input_id: Variant) -> int:
+	if typeof(input_id) == TYPE_INT and input_id >= 0 and input_id < LANE_COUNT:
+		return input_id
+	if _is_text(input_id):
+		return GESTURE_LANES.get(String(input_id).to_lower(), -1)
+	return -1
+
+
 # True if input_id is an int lane this highway draws (0 to LANE_COUNT - 1).
-func _is_lane(input_id: Variant) -> bool:
-	return typeof(input_id) == TYPE_INT and input_id >= 0 and input_id < LANE_COUNT
+func _is_text(value: Variant) -> bool:
+	return typeof(value) == TYPE_STRING or typeof(value) == TYPE_STRING_NAME
