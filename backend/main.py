@@ -5,6 +5,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Header, Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from passlib.context import CryptContext
+from passlib.exc import UnknownHashError
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -41,9 +43,22 @@ def insertSorted(arr, user: str, score: int): # arr is mutable
             arr.insert(i, entry)
             break
 
-def mock_hash(password: str) -> str:
-    """Mock hash: swap this out for bcrypt/argon2 if the project grows."""
-    return hashlib.sha256(password.encode("utf-8")).hexdigest()
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+def hash_password(password: str) -> str:
+    """Returns a salted bcrypt hash of password, safe to store."""
+    return pwd_context.hash(password)
+
+def verify_password(password: str, password_hash: str) -> bool:
+    """True if password matches the stored bcrypt hash."""
+    try:
+        return pwd_context.verify(password, password_hash)
+    except UnknownHashError:
+        # the stored value isn't a bcrypt hash (e.g. an account saved by the
+        # old sha256 code), so it can't match; treat it as a failed login.
+        # Only this error is caught: anything else (like a passlib/bcrypt
+        # version problem) should show up as a real error in the server log
+        # instead of silently turning every login into "invalid password".
+        return False
 
 # token -> username (in memory, cleared when the server restarts)
 sessions: dict[str, str] = {}
@@ -122,7 +137,7 @@ def sign_up(creds: Credentials):
     if creds.username in accounts:
         raise HTTPException(status_code=409, detail="Username already taken")
 
-    accounts[creds.username] = {"password_hash": mock_hash(creds.password)}
+    accounts[creds.username] = {"password_hash": hash_password(creds.password)}
     save_accounts(accounts)
     return {"message": f"Account '{creds.username}' created"}
 
@@ -131,7 +146,7 @@ def sign_up(creds: Credentials):
 def log_in(creds: Credentials):
     accounts = load_accounts()
     account = accounts.get(creds.username)
-    if account is None or account["password_hash"] != mock_hash(creds.password):
+    if account is None or not verify_password(creds.password, account["password_hash"]):
         raise HTTPException(status_code=401, detail="Invalid username or password")
 
     token = secrets.token_hex(32)

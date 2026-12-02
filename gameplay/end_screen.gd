@@ -299,9 +299,7 @@ func _format_leaderboard(result: Dictionary, song: String) -> String:
 	return "\n".join(lines) if not lines.is_empty() else "No scores yet."
 
 
-# The id the backend stores this level's scores under: "<name> <input>
-# <difficulty>", e.g. "Pinky Up keyboard medium". The same song on a different
-# input or difficulty is a different leaderboard.
+# backend stores song id as [name] [input] [diff]
 func _song_id() -> String:
 	var level: Dictionary = GameState.selected_level
 	return "%s %s %s" % [level.get("name", ""), level.get("input", ""), level.get("difficulty", "")]
