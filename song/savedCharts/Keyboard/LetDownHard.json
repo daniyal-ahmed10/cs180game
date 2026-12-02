@@ -8,1518 +8,3535 @@
       "position": 4.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 5.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 6.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 7.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 8.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 9.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 10.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 11.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 12.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 13.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 14.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 15.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 16.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 17.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 18.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 19.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 20.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 21.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 22.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 23.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 24.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 25.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 26.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 27.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 28.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 29.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 30.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 31.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 32.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 33.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 34.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 35.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 36.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 37.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 38.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 39.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 40.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 41.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 42.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 43.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 44.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 45.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 46.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 47.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 48.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 49.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 50.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 51.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 52.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 53.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 54.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 55.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 56.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 57.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 58.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 59.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 60.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 61.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 62.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 63.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 64.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 65.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 66.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 67.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 68.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 69.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 70.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 71.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 72.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 73.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 74.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 75.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 76.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 77.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 78.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 79.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 80.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 81.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 82.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 83.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 84.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 85.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 86.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 87.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 88.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 89.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 90.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 91.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 92.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 93.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 94.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 95.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 96.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 97.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 98.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 99.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 100.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 101.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 102.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 103.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 104.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 105.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 106.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 107.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 108.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 109.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 110.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 111.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 112.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 113.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 114.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 115.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 116.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 117.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 118.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 119.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 120.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 121.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 122.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 123.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 124.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 125.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 126.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 127.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 128.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 129.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 130.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 131.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 132.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 133.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 134.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 135.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 136.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 137.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 138.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 139.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 140.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 141.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 142.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 143.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 144.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 145.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 146.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 147.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 148.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 149.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 150.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 151.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 152.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 153.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 154.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 155.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 156.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 157.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 158.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 159.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 160.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 161.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 162.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 163.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 164.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 165.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 166.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 167.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 168.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 169.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 170.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 171.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 172.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 173.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 174.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 175.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 176.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 177.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 178.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 179.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 180.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 181.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 182.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 183.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 184.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 185.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 186.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 187.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 188.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 189.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 190.0,
       "lane": 3,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 191.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 192.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 193.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 194.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 195.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 196.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 197.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 198.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 199.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 200.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 201.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 202.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 203.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 204.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 205.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 206.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 207.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 208.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 209.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 210.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 211.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 212.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 213.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 214.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 215.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 216.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 217.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 218.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 219.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 220.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 221.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 222.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 223.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 224.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 225.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 226.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 227.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 228.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 229.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 230.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 231.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 232.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 233.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 234.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 235.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 236.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 237.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 238.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 239.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 240.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 241.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 242.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 243.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 244.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 245.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 246.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 247.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 248.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 249.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 250.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 251.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 252.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 253.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 254.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 255.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 256.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 257.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 258.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 259.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 260.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 261.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 262.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 263.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 264.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 265.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 266.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 267.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 268.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 269.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 270.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 271.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 272.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 273.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 274.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 275.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 276.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 277.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 278.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 279.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 280.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 281.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 282.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 283.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 284.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 285.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 286.0,
       "lane": 3,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 287.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 288.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 289.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 290.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 291.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 292.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 293.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 294.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 295.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 296.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 297.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 298.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 299.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 300.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 301.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 302.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 303.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 304.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 305.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 306.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 307.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 308.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 309.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 310.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 311.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 312.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 313.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 314.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 315.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 316.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 317.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 318.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 319.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 320.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 321.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 322.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 323.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 324.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 325.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 326.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 327.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 328.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 329.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 330.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 331.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 332.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 333.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 334.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 335.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 336.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 337.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 338.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 339.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 340.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 341.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 342.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 343.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 344.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 345.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 346.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 347.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 348.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 349.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 350.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 351.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 352.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 353.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 354.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 355.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 356.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 357.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 358.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 359.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 360.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 361.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 362.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 363.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 364.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 365.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 366.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 367.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 368.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 369.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 370.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 371.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 372.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 373.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 374.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 375.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 376.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 377.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 378.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 379.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 380.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 381.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 382.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 383.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 384.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 385.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 386.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 387.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 388.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 389.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 390.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 391.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 392.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 393.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 394.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 395.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 396.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 397.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 398.0,
       "lane": 3,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 399.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 400.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 401.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 402.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 403.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 404.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 405.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 406.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 407.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 408.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 409.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 410.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 411.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 412.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 413.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 414.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 415.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 416.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 417.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 418.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 419.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 420.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 421.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 422.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 423.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 424.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 425.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 426.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 427.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 428.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 429.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 430.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 431.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 432.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 433.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 434.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 435.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 436.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 437.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 438.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 439.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 440.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 441.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 442.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 443.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 444.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 445.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 446.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 447.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 448.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 449.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 450.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 451.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 452.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 453.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 454.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 455.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 456.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 457.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 458.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 459.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 460.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 461.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 462.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 463.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 464.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 465.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 466.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 467.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 468.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 469.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
     },
     {
       "position": 470.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 471.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 472.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 473.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 474.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 475.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 476.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 477.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "k",
       "duration": 0.0
     },
     {
       "position": 478.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 479.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
     },
     {
       "position": 480.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 481.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 482.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 483.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 484.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 485.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 486.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 487.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 488.0,
       "lane": 2,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 489.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 490.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
+    },
+    {
+      "position": 491.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 492.0,
       "lane": 1,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 493.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 494.0,
       "lane": 0,
-      "note_type": "hold",
-      "duration": 1.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 495.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
     },
     {
       "position": 496.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 497.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 498.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 499.0,
+      "lane": 0,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 500.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "d",
+      "duration": 0.0
+    },
+    {
+      "position": 501.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "j",
       "duration": 0.0
     },
     {
       "position": 502.0,
       "lane": 3,
       "note_type": "tap",
+      "gesture": "k",
+      "duration": 0.0
+    },
+    {
+      "position": 503.0,
+      "lane": 3,
+      "note_type": "tap",
+      "gesture": "f",
       "duration": 0.0
     },
     {
       "position": 504.0,
       "lane": 2,
-      "note_type": "hold",
-      "duration": 2.0
+      "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 505.0,
+      "lane": 2,
+      "note_type": "tap",
+      "gesture": "j",
+      "duration": 0.0
     },
     {
       "position": 506.0,
       "lane": 1,
       "note_type": "tap",
+      "gesture": "f",
+      "duration": 0.0
+    },
+    {
+      "position": 507.0,
+      "lane": 1,
+      "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     },
     {
       "position": 508.0,
       "lane": 0,
       "note_type": "tap",
+      "gesture": "d",
       "duration": 0.0
     }
   ]
