@@ -26,6 +26,8 @@ const LANE_COUNT: int = 4
 ## Key letter shown under each lane. Matches KeyboardInput's default keys.
 const KEY_LETTERS: Array[String] = ["D", "F", "J", "K"]
 
+const GESTURE_FOOTER_LABELS: Array[String] = ["FIST", "PALM", "PEACE", "PINKY UP"]
+
 ## Note colour per lane.
 const NOTE_COLORS: Array[Color] = [
 	Color(0.95, 0.35, 0.45),
@@ -48,6 +50,30 @@ const LANE_BORDER_COLOR: Color = Color(0.3, 0.3, 0.35)
 const HIT_LINE_COLOR: Color = Color(1.0, 1.0, 1.0)
 const MISS_COLOR: Color = Color(0.45, 0.45, 0.45)
 
+
+const GESTURE_LANES: Dictionary = {
+	"fist": 0,
+	"open_palm": 1,
+	"peace": 2,
+	"pinky_up": 3,
+	"pointing": 0,
+	"rock_on": 3,
+	"index_touch": 1,
+	"korean_heart": 2,
+}
+
+const GESTURE_LABELS: Dictionary = {
+	"fist": "FIST",
+	"open_palm": "PALM",
+	"peace": "PEACE",
+	"pinky_up": "PINKY UP",
+	"pointing": "POINT",
+	"rock_on": "ROCK",
+	"index_touch": "TOUCH",
+	"korean_heart": "HEART",
+}
+
+
 ## Width of one lane, in pixels.
 @export var lane_width: float = 100.0
 
@@ -63,6 +89,9 @@ const MISS_COLOR: Color = Color(0.45, 0.45, 0.45)
 
 ## Height of a note rectangle, in pixels.
 @export var note_height: float = 20.0
+
+@export var gesture_note_height: float = 36.0
+
 
 ## How long a lane stays bright after its key is pressed, in seconds.
 @export var lane_flash_time: float = 0.1
@@ -85,6 +114,7 @@ var _popup_left: float = 0.0
 var _popup: Label = null
 var _key_labels: Array[Label] = []
 
+var _is_gesture_mode: bool = false
 
 # Builds the key letter labels and the judgment popup, and keeps the layout
 # centred when the window is resized.
@@ -103,6 +133,7 @@ func _ready() -> void:
 	_popup.visible = false
 	add_child(_popup)
 
+	_update_footer_labels()
 	get_viewport().size_changed.connect(_layout_labels)
 	_layout_labels()
 
@@ -156,6 +187,9 @@ func set_notes(notes: Array[Note]) -> void:
 	_notes.sort_custom(func(a: Note, b: Note) -> bool: return a.time < b.time)
 	_next_spawn = 0
 
+	_is_gesture_mode = not _notes.is_empty() and _is_text(_notes[0].input_id)
+	_update_footer_labels()
+
 
 # Connects judge.note_judged so hits and misses update the notes and popup.
 # Any previously set HitJudge is disconnected first.
@@ -185,13 +219,31 @@ func _spawn_notes(time: float) -> void:
 	while _next_spawn < _notes.size() and _notes[_next_spawn].time - time <= lookahead:
 		var note: Note = _notes[_next_spawn]
 		_next_spawn += 1
-		if note.judged or not _is_lane(note.input_id):
+
+		var lane: int = _lane_for(note.input_id)
+		if note.judged or lane < 0:
 			continue
+		
+		var is_gesture: bool = _is_text(note.input_id)
+		var h: float = gesture_note_height if is_gesture else note_height
+
 		var rect: ColorRect = ColorRect.new()
-		rect.color = NOTE_COLORS[note.input_id]
-		rect.size = Vector2(lane_width - 8.0, note_height)
+		rect.color = NOTE_COLORS[lane]
+		rect.size = Vector2(lane_width - 8.0, h)
 		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(rect)
+
+		if is_gesture:
+			var key: String = String(note.input_id).to_lower()
+			var label: Label = Label.new()
+			label.text = GESTURE_LABELS.get(key, key.to_upper())
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			label.add_theme_font_size_override("font_size", 15)
+			label.add_theme_color_override("font_color", Color.BLACK)
+			label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			rect.add_child(label)
+		
+		add_child(label)
 		_visuals[note] = rect
 
 
