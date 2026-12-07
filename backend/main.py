@@ -39,7 +39,7 @@ def insertSorted(arr, user: str, score: int): # arr is mutable
     # general case
     for i in range(len(arr)):
         value = next(iter(arr[i].values()))
-        if score > value:
+        if score >= value:
             arr.insert(i, entry)
             break
 
@@ -166,7 +166,7 @@ def log_out(credentials: HTTPAuthorizationCredentials | None = Depends(bearer_sc
 """
 ex:
 {
-    "pinky up" : [
+    "pinky up keyboard " : [
         {"daniyal": 100000},
         {"lance" : 99999},
         {"stephen": 99998},
